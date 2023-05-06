@@ -1,3 +1,9 @@
+# Introduction 
+
+Jura has implemented a transfer encoding that spreads data bytes through a number of other bytes. Explained [here](https://github.com/PromyLOPh/juramote) and [here](https://www.instructables.com/id/IoT-Enabled-Coffee-Machine/) and [here](https://github.com/oliverk71/Coffeemaker-Payment-System) and [here](http://protocol-jura.do.am).
+
+Unfortunately, each machine has a slighly different set of commands that it responds to and encodes its sensors differently. The following are inferred from testing, review of hydraulic system topology and review of schematics of other machines. I believe that these are correct, but it's likely there are some nuances I don't appreicate or haven't figured out yet. 
+
 # Useful Commands
 
 | Command | Response| Presumed Acronym | Description |
