@@ -8,11 +8,11 @@
 
 * Create aperture through input board cover piece to feed cable to ESP32. 
 
-## Jura Bridge Custom Housing 
+## `jurabridge` Custom Housing 
 
 * 3d Printed Bridge housing for bridge
 
-## Jura Bridge Custom Housing 
+## Power Control Board 
 
 * Splice into momentary switch leads (high voltage and low voltage, two pairs), close splices with 2-channel relay. I used [this one](https://www.amazon.com/gp/product/B00E0NTPP4/ref=ppx_yo_dt_b_search_asin_title?ie=UTF8&psc=1). Relays are required if you'd like to turn the machine on. 
 
