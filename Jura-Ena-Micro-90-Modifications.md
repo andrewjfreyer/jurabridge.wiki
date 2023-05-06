@@ -2,7 +2,13 @@
 
 ## Automatically Refill Reservoir with Float Valve and Water Connection
 
-* Plumb reservoir. I [used this.](https://www.amazon.com/gp/product/B076HJZQMY/ref=ppx_yo_dt_b_search_asin_title?ie=UTF8&psc=1)
+* Plumb reservoir. I [used this.](https://www.amazon.com/gp/product/B076HJZQMY/ref=ppx_yo_dt_b_search_asin_title?ie=UTF8&psc=1) Drill an appropriate sized hole through the reservoir lid (roughly 1cm), and secure the float valve and 90deg bend. 
+
+![drill through](https://github.com/andrewjfreyer/jurabridge/raw/main/images/plumb-connection.png)
+
+Orient the float so that it can rise at an angle. This will only allow the reservoir to fill about half-way, but of course this doesn't matter. The reservoir will fill immediately as the water level drops. Be sure to also install the valve at the top in case you need to move the tank or machine from time to time. 
+
+![Float Valve](https://github.com/andrewjfreyer/jurabridge/raw/main/images/plumb-float.png)
 
 ## Create Cable Feed Aperture through Upper Housing Part
 
@@ -89,3 +95,7 @@ wifi:
 captive_portal:
     
 ```
+
+The controller can be disposed in a housing external to the Jura. There's probably room to put it behind the pump, but I didn't bother. 
+
+![2ch relay](https://github.com/andrewjfreyer/jurabridge/raw/main/images/plumb-controller.png)
