@@ -53,7 +53,9 @@ Received via UART as a string, so references are from left to right as indexes o
 
   - Some input board status flag; still investigating. When value == 2, system is ready. 
 
-# Interpretation "**RT:0000:**"
+<hr/>
+
+# Interpretation "**RT:0000**"
 
 This is the first word of the EEPROM at address 0000. Almost every byte is useful, but many have undiscovered purposes. Again, these are output by the machine as a string, so the indexing is from left to right, as an array of characters. Index 0 here is the left-most value output. Specifically:
 
@@ -81,7 +83,9 @@ RT:hhhh hhhh hhhh hhhh hhhh hhhh hhhh hhhh hhhh hhhh hhhh hhhh hhhh hhhh hhhh hh
 | 14 | 4-byte hex | Convert to decimal |  count of spent grounds grounds since last tray empty |
 | 15 | 4-byte hex | Convert to decimal |  count preparations since last clean |
 
-# Interpretation "**RT:0010:**"
+<hr/>
+
+# Interpretation "**RT:0010**"
 
 This is the first word of the EEPROM at address 0010. Again, almost every byte is useful, but many have undiscovered purposes. As with other outputs, these are output by the machine as a string, so the indexing is from left to right, as an array of characters. Index 0 here is the left-most value output. Specifically:
 
@@ -109,7 +113,9 @@ RT:hhhh hhhh hhhh hhhh hhhh hhhh hhhh hhhh hhhh hhhh hhhh hhhh hhhh hhhh hhhh hh
 | 14 | 4-byte hex | ??? |  ??? |
 | 15 | 4-byte hex | ??? |  ??? |
 
-# Interpretation "**RT:0020:**"
+<hr/>
+
+# Interpretation "**RT:0020**"
 
 Investigated RT:0020 through 0060, and very few values appear to regularly change; RT:0020 worth continued investigation, but others likely not. **[under investigation]** 
 
@@ -136,6 +142,8 @@ RT:hhhh hhhh hhhh hhhh hhhh hhhh hhhh hhhh hhhh hhhh hhhh hhhh hhhh hhhh hhhh hh
 | 13 | 4-byte hex | ??? |  ??? |
 | 14 | 4-byte hex | ??? |  ??? |
 | 15 | 4-byte hex | ??? |  ??? |
+
+<hr/>
 
 # Interpretation "**RR:XX**"
 
