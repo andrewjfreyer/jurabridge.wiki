@@ -4,12 +4,80 @@
 
 * Create aperture through input board coverpiece to feed cable to ESP32. 
 
-* 3d printed bridge housing
+* 3d printed bridge housing for bridge
 
-* Splice into momentary swich leads, close splices with 2-channel relay.
+* Splice into momentary switch leads (high voltage and low voltage, two pairs), close splices with 2-channel relay. I used [this one](https://www.amazon.com/gp/product/B00E0NTPP4/ref=ppx_yo_dt_b_search_asin_title?ie=UTF8&psc=1). Relays are required if you'd like to turn the machine on. 
 
 ![Splice Annotation](https://github.com/andrewjfreyer/jurabridge/raw/main/images/splices_annotated.jpg)
 
 ![Switch Splice Detail](https://github.com/andrewjfreyer/jurabridge/raw/main/images/lv_splice.jpg)
 
 ![Power Splice Detail](https://github.com/andrewjfreyer/jurabridge/raw/main/images/hv_splice.jpg)
+
+Here's an ESPHome config for a simple ESP32 controller of the relays: 
+
+```
+esphome:
+  name: jurabridge-power-controller
+  friendly_name: Jura Power Controller
+
+esp32:
+  board: esp32dev
+  framework:
+    type: arduino
+
+# Enable logging
+logger:
+
+# Enable Home Assistant API
+api:
+  encryption:
+    key: "[yourkey]"
+
+ota:
+
+button:
+  - platform: template
+    name: "ENA90 Relay Power Button"
+    icon: "mdi:power"
+    on_press:
+      - switch.turn_on: relay2
+      - switch.turn_on: relay1
+
+switch:
+  - platform: gpio
+    name: "LV Relay"
+    internal: true
+    pin: 
+      number: 16
+      inverted: true
+    id: relay2
+    icon: "mdi:power"
+    on_turn_on:
+    - delay: 1s
+    - switch.turn_off: relay2
+
+  - platform: gpio
+    name: "HV Relay"
+    internal: true
+    pin: 
+      number: 17
+      inverted: true
+    id: relay1
+    icon: "mdi:power"
+    on_turn_on:
+    - delay: 1s
+    - switch.turn_off: relay1
+
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
+
+  # Enable fallback hotspot (captive portal) in case wifi connection fails
+  ap:
+    ssid: "Esphome-Web-F64Df0"
+    password: "ZIWeX9gvSAYl"
+
+captive_portal:
+    
+```
