@@ -1,4 +1,4 @@
-### Useful Commands
+# Useful Commands
 
 | Command | Response| Presumed Acronym | Description |
 | --- | - | - | --- |
@@ -16,7 +16,7 @@
 | "MC:" | OK  | ?? | Drainage valve move to 2 position |
 | "MV:" | OK  | ?? | Drainage valve validate position; (e.g., cycle through throw of server to reposition) |
 
-### Command Response Interpretation "**IC:**"
+# Interpretation "**IC:**"
 
 Received via UART as a string, so references are from left to right as indexes of the corresponding `char` array:
 
@@ -28,7 +28,7 @@ Received via UART as a string, so references are from left to right as indexes o
 | 3 | 1-byte hex | ??? |Some machine state representation; when 2, machine is can be ready; when 3 machine is moving water |
 
 
-- **IC [0] Interpretation**
+- **IC [0]**
 
   - Binary representation of hex value == four binary flags. From left to right (again, referenced as char array here; zero index on left; *h* = *bbbb* = 0123
 
@@ -41,19 +41,19 @@ Received via UART as a string, so references are from left to right as indexes o
      - [3] = drip tray removed; 1 = seated properly; 0 = open (momentary switch behind tray front is closed)
 
 
-- **IC [1] Interpretation**
+- **IC [1]**
 
   - Apparently a flow meter. Value cycles through odd values when water is moving through the system. Hexidecimal 0xF appears to be the state that represents "confirmed, no flow." The value can stop changing on other values though, and does not appear to consistenty reset to 0xF after an operation has stopped. Sometimes, it will reset to 0xF immediately after flow stops, other times it will take 180 seconds to reset. This value is captured in the Arduino sketch and wrapped in a 5 second timeout. 
 
-- **IC [2] Interpretation**
+- **IC [2]**
 
   - Unknown, appears to be always zero. 
 
-- **IC [3] Interpretation**
+- **IC [3]**
 
   - Some input board status flag; still investigating. When value == 2, system is ready. 
 
-### Command Response Interpretation "**RT:0000:**"
+# Interpretation "**RT:0000:**"
 
 This is the first word of the EEPROM at address 0000. Almost every byte is useful, but many have undiscovered purposes. Again, these are output by the machine as a string, so the indexing is from left to right, as an array of characters. Index 0 here is the left-most value output. Specifically:
 
@@ -81,7 +81,7 @@ RT:hhhh hhhh hhhh hhhh hhhh hhhh hhhh hhhh hhhh hhhh hhhh hhhh hhhh hhhh hhhh hh
 | 14 | 4-byte hex | Convert to decimal |  count of spent grounds grounds since last tray empty |
 | 15 | 4-byte hex | Convert to decimal |  count preparations since last clean |
 
-### Command Response Interpretation "**RT:0010:**"
+# Interpretation "**RT:0010:**"
 
 This is the first word of the EEPROM at address 0010. Again, almost every byte is useful, but many have undiscovered purposes. As with other outputs, these are output by the machine as a string, so the indexing is from left to right, as an array of characters. Index 0 here is the left-most value output. Specifically:
 
@@ -109,30 +109,63 @@ RT:hhhh hhhh hhhh hhhh hhhh hhhh hhhh hhhh hhhh hhhh hhhh hhhh hhhh hhhh hhhh hh
 | 14 | 4-byte hex | ??? |  ??? |
 | 15 | 4-byte hex | ??? |  ??? |
 
-### Command Response Interpretation "**RT:0020:**"
+# Interpretation "**RT:0020:**"
 
 Investigated RT:0020 through 0060, and very few values appear to regularly change; RT:0020 worth continued investigation, but others likely not. **[under investigation]** 
 
-### Command Response Interpretation "**RR:XX**"
+```
+RT:hhhh hhhh hhhh hhhh hhhh hhhh hhhh hhhh hhhh hhhh hhhh hhhh hhhh hhhh hhhh hhhh 
+   0    1    2    3    4    5    6    7    8    9    10   11   12   13   14   15
+```
+
+| String Index | Type | Manipulation | Intepretation |
+| --- | --- | ---- | --- |
+| 0| 4-byte hex | ??? |  ??? |
+| 1 | 4-byte hex | ??? |  ??? |
+| 2 | 4-byte hex |  ??? |  ??? |
+| 3 | 4-byte hex | ??? |  ??? |
+| 4 | 4-byte hex | ??? |  ??? |
+| 5 | 4-byte hex | ??? |  ??? |
+| 6 | 4-byte hex | ??? |  ??? |
+| 7 | 4-byte hex | ??? |  ??? |
+| 8 | 4-byte hex | ??? |  ??? |
+| 9 | 4-byte hex | ??? |  ??? |
+| 10 | 4-byte hex | ??? |  ??? |
+| 11 | 4-byte hex | ??? |  ??? |
+| 12 | 4-byte hex | ??? |  ??? |
+| 13 | 4-byte hex | ??? |  ??? |
+| 14 | 4-byte hex | ??? |  ??? |
+| 15 | 4-byte hex | ??? |  ??? |
+
+# Interpretation "**RR:XX**"
 
 Investigated RR:00 through FF, and very few values appear to regularly change, some change cyclically. **[under investigation]** 
 
-### Command Response Interpretation "**HZ:**"
+```
+RT:hhhh
+   0   
+```
 
-*THIS README SECTION UNDER CONSTRUCTION - SEE CODE*
+| String Index | Type | Manipulation | Intepretation |
+| --- | --- | ---- | --- |
+| 0| 4-byte hex | ??? |  ??? |
 
-### Command Response Interpretation "**CS:**"
+# Interpretation "**HZ:**"
 
-*THIS README SECTION UNDER CONSTRUCTION - SEE CODE*
+*THIS SECTION UNDER CONSTRUCTION - SEE CODE*
 
-### Command Response Interpretation "**AS:**"
+# Interpretation "**CS:**"
 
-*THIS README SECTION UNDER CONSTRUCTION - SEE CODE*
+*THIS SECTION UNDER CONSTRUCTION - SEE CODE*
 
-### Command Interpretation "**FN:XX**"
+# Interpretation "**AS:**"
 
-*THIS README SECTION UNDER CONSTRUCTION - SEE CODE*
+*THIS SECTION UNDER CONSTRUCTION - SEE CODE*
 
-### Command Interpretation "**FA:XX**"
+# Interpretation "**FN:XX**"
 
-*THIS README SECTION UNDER CONSTRUCTION - SEE CODE*
+*THIS SECTION UNDER CONSTRUCTION - SEE CODE*
+
+# Interpretation "**FA:XX**"
+
+*THIS SECTION UNDER CONSTRUCTION - SEE CODE*
