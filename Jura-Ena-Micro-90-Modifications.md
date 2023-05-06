@@ -1,10 +1,18 @@
 # Machine Modifications
 
+## Automatically Refill Reservoir with Float Valve and Water Connection
+
 * Plumb reservoir. I [used this.](https://www.amazon.com/gp/product/B076HJZQMY/ref=ppx_yo_dt_b_search_asin_title?ie=UTF8&psc=1)
 
-* Create aperture through input board coverpiece to feed cable to ESP32. 
+## Create Cable Feed Aperture through Upper Housing Part
 
-* 3d printed bridge housing for bridge
+* Create aperture through input board cover piece to feed cable to ESP32. 
+
+## Jura Bridge Custom Housing 
+
+* 3d Printed Bridge housing for bridge
+
+## Jura Bridge Custom Housing 
 
 * Splice into momentary switch leads (high voltage and low voltage, two pairs), close splices with 2-channel relay. I used [this one](https://www.amazon.com/gp/product/B00E0NTPP4/ref=ppx_yo_dt_b_search_asin_title?ie=UTF8&psc=1). Relays are required if you'd like to turn the machine on. 
 
