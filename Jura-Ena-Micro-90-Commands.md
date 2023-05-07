@@ -166,7 +166,23 @@ RT:hhhh
 
 # Interpretation "**HZ:**"
 
-*THIS SECTION UNDER CONSTRUCTION - SEE CODE*
+These values appear to relate to preparation of hot water and/or steam beverages. Not related just temperature, not related just to water. Presume the acronym is similar to Heißwasser-Zubereitung. 
+
+```
+RT:bbbbbbbbbbb,hhhh,hhhh,hhhh,hhhh,hhhh,d,bbbbb
+   0           1    2    3    4    5    6 7   
+```
+
+| String Index | Type | Manipulation | Intepretation |
+| --- | --- | ---- | --- |
+| 0 | 11-bit binary | ??? |  Bitfield described below; not all bits discovered |
+| 1 | 4-byte hex | ??? |  Does not appear to change ?? |
+| 2 | 4-byte hex | ??? |  Linear actuator state position & output valve position |
+| 3 | 4-byte hex | decimal |  Last dispense (resets to zero before new preparation) |
+| 4 | 4-byte hex | decimal |  Thermoblock temperature * 10 |
+| 5 | 4-byte hex | ??? |  ??? / seems to be equivalent to RT:0000 [9]?? |
+| 6 | 1 decimal | ??? |  Integer position state of the ceramic valve |
+| 7 | 5-bit binary | ??? | Each bit corresponds to an error |
 
 # Interpretation "**CS:**"
 
