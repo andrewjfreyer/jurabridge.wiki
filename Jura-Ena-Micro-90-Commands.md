@@ -164,37 +164,94 @@ RT:hhhh
 | --- | --- | ---- | --- |
 | 0| 4-byte hex | ??? |  ??? |
 
+<hr/>
+
 # Interpretation "**HZ:**"
 
 These values appear to relate to preparation of hot water and/or steam beverages. Not related just temperature, not related just to water. Presume the acronym is similar to Heißwasser-Zubereitung. 
 
+*NOTE: Spaces added below for readability; spaces do not appear in output from machine. Commas do appear in the output from the machine.*
+
 ```
-RT:bbbbbbbbbbb,hhhh,hhhh,hhhh,hhhh,hhhh,d,bbbbb
-   0           1    2    3    4    5    6 7   
+RT:bbbbbbbbbbb, hhhh, hhhh, hhhh, hhhh, hhhh, d, bbbbb
+   ^            ^     ^     ^     ^     ^     ^  ^
+   0            12    17    22    27    32    37 38   
 ```
 
 | String Index | Type | Manipulation | Intepretation |
 | --- | --- | ---- | --- |
 | 0 | 11-bit binary | ??? |  Bitfield described below; not all bits discovered |
-| 1 | 4-byte hex | ??? |  Does not appear to change ?? |
-| 2 | 4-byte hex | ??? |  Linear actuator state position & output valve position |
-| 3 | 4-byte hex | decimal |  Last dispense (resets to zero before new preparation) |
-| 4 | 4-byte hex | decimal |  Thermoblock temperature * 10 |
-| 5 | 4-byte hex | ??? |  ??? / seems to be equivalent to RT:0000 [9]?? |
-| 6 | 1 decimal | ??? |  Integer position state of the ceramic valve |
-| 7 | 5-bit binary | ??? | Each bit corresponds to an error |
+| 11 | "," |   |    |
+| 12 | 4-byte hex | ??? |  Does not appear to change ?? |
+| 16 | "," |   |    |
+| 17 | 4-byte hex | ??? |  Linear actuator state position & output valve position |
+| 21 | "," |   |    |
+| 22 | 4-byte hex | decimal |  Last dispense (resets to zero before new preparation) |
+| 26 | "," |   |    |
+| 27 | 4-byte hex | decimal |  Thermoblock temperature * 10 |
+| 31 | "," |   |    |
+| 32 | 4-byte hex | ??? |  ??? / seems to be equivalent to RT:0000 [9]?? |
+| 36 | "," |   |    |
+| 37 | 1 decimal | ??? |  Integer position state of the ceramic valve |
+| 38 | "," |   |    |
+| 39 | 5-bit binary | ??? | Each bit corresponds to an error |
+
+
+- **HZ [0] - [10]**
+
+  - Binary, referenced as a char array (indexing from left to right, or MSB first as a binary number)
+
+     - [0] = ??? always asserted? 
+     - [1] = ???
+     - [2] = Rinse required == 1; After water rinse, goes to 0; durable on power loss
+     - [3] = ??? may be 1 when venturi is active, maybe milk related/steam related?
+     - [4] = Thermoblock preheated/at temperature
+     - [5] = Brewgroup in INIT position
+     - [6] = ??? may relate to brewing? 
+     - [7] = ??? unknown; on observation, does not appear to be related to rinse or water 
+     - [8] = ??? unknown; on observation, does not appear to be related to rinse or water 
+     - [9] = ???
+     - [10] = ???
+
+- **HZ [39]**
+
+  - Binary, duplicate data to grounds hopper error.
+
+- **HZ [40]**
+
+  - Binary, ???
+
+- **HZ [41]**
+
+  - Binary, duplicate data to water reservoir error.
+
+- **HZ [42]**
+
+  - Binary, ???
+
+- **HZ [43]**
+
+  - Binary, duplicate data to tray error.
+
+<hr/>
 
 # Interpretation "**CS:**"
 
 *THIS SECTION UNDER CONSTRUCTION - SEE CODE*
 
+<hr/>
+
 # Interpretation "**AS:**"
 
 *THIS SECTION UNDER CONSTRUCTION - SEE CODE*
 
+<hr/>
+
 # Interpretation "**FN:XX**"
 
 *THIS SECTION UNDER CONSTRUCTION - SEE CODE*
+
+<hr/>
 
 # Interpretation "**FA:XX**"
 
