@@ -238,7 +238,63 @@ RT:bbbbbbbbbbb, hhhh, hhhh, hhhh, hhhh, hhhh, d, bbbbb
 
 # Interpretation "**CS:**"
 
-*THIS SECTION UNDER CONSTRUCTION - SEE CODE*
+Similar to an EEPROM word dump, we receive 64 bytes of information, most of which relates to circuitry and the system overall. **[under investigation]** 
+
+```
+CS:hhhh hhhh hhhh hhhh hhhh hhhh hhhh hhhh hhhh hhhh hhhh hhhh hhhh hhhh hhhh hhhh 
+   0    1    2    3    4    5    6    7    8    9    10   11   12   13   14   15
+```
+
+| String Index | Type | Manipulation | Intepretation |
+| --- | --- | ---- | --- |
+| 0| 4-byte hex | integer / 10 | Ceramic valve temperature (lags the thermoblock temp; presumed location)|
+| 1 | 4-byte hex | ??? |  redundant to HZ re: linear actuator postion |
+| 2 | 4-byte hex |  ??? |  redundant to HZ re: last dispense |
+| 3 | 4-byte hex | ??? |  always 0d104 ??? |
+| 4 | 4-byte hex | binary |  presumption: multiple bitfields concatenated together here. See below. |
+| 5 | 4-byte hex | binary |  presumption: multiple bitfields concatenated together here. See below. |
+| 6 | 4-byte hex | ??? |  ??? |
+| 7 | 4-byte hex | ??? |  ??? |
+| 8 | 4-byte hex | ??? |  ??? |
+| 9 | 4-byte hex | ??? |  ??? |
+| 10 | 4-byte hex | ??? |  ??? |
+| 11 | 4-byte hex | ??? |  ??? |
+| 12 | 4-byte hex | ??? |  ??? |
+| 13 | 4-byte hex | ??? |  ??? |
+| 14 | 4-byte hex | ??? |  ??? |
+| 15 | 4-byte hex | ??? |  ??? |
+
+- **CS [4]**
+
+  - Presumption is that multiple bitfields are merged together here. Referred to here by string index, left to right:
+
+    ```
+    h    h    h    h
+    bbbb bbbb bbbb bbbb
+    0    1    2    3
+    ```
+
+  - CS [4][0] = identical to ceramic valve position integer from HZ
+
+  - CS [4][1] = status of thermoblock ???
+
+  - CS [4][2] - [4][3] = duty cycle of thermoblock (appears to always be on full duty)
+
+- **CS [5]**
+
+  - Presumption is that multiple bitfields are merged together here. Referred to here by string index, left to right:
+
+    ```
+    h    h    h    h
+    bbbb bbbb bbbb bbbb
+    0    1    2    3
+    ```
+
+  - CS [5][0] - [5][1] = duty cycle of pump. Shifts from PEP pumping, to 50% duty for water to ~16% duty for venturi operations; may update a status field to characterize pumping type. 
+
+  - CS [5][2] = pump status; 1111 = on, 0000 = off
+
+  - CS [5][3] = grinder is active when 0d3, 0b0011
 
 <hr/>
 
