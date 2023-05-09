@@ -306,10 +306,55 @@ CS:hhhh hhhh hhhh hhhh hhhh hhhh hhhh hhhh hhhh hhhh hhhh hhhh hhhh hhhh hhhh hh
 
 # Interpretation "**FN:XX**"
 
-*THIS SECTION UNDER CONSTRUCTION - SEE CODE*
+Commands that test the function of individual parts of the machine. 
+
+| Command | Description |
+| --- | --- |
+| FN:01 | Pump on at full duty cycle |
+| FN:02 | Pump off |
+| FN:07 | Grinder on |
+| FN:08 | Grinder off |
+| FN:0D | Init brewgroup |
+| FN:22 | Brewgroup to brew position |
+| FN:0B | Brewgroup to tamping position, begin tamping |
+| FN:0C | Stop tamping |
+| FN:1D | Drain valve on |
+| FN:1E | Drain valve off |
+| FN:24 | Thermoblock ON ?? *NOTE - will trip a thermal shutoff quickly; tread with caution.* |
+| FN:25 | Thermoblock OFF |
+| FN:29 | Vent steam |
+
+See [Jutta Proto](https://github.com/Jutta-Proto/protocol-cpp) for more possible commands; many of these I tested and many work just fine, but were not interesting to me by design - I'm not interested in a totally custom brew sequence when we can manipulate existing preparation sequence in real time by manipulating button presses.
 
 <hr/>
 
 # Interpretation "**FA:XX**"
 
-*THIS SECTION UNDER CONSTRUCTION - SEE CODE*
+Commands that test higher order functions of the input board, such as button presses. 
+
+| Command | Description |
+| --- | --- |
+| FA:01 | Power off with rinse |
+| FA:02 | Press rotary to confirm displayed prompt |
+| FA:03 | Press rotary to when in ready state to launch settings menu |
+| FA:04 | Press rotary to select currently displayed menu item |
+| FA:05 | Rotate rotary right (advance menu in first direction) |
+| FA:06 | Rotate rotary left (advance menu in second direction) |
+| FA:07 | Press "ESPRESSO" button to execute appropriate preparation sequence |
+| FA:08 | Press "CAPPUCCINO" button to execute appropriate preparation sequence |
+| FA:09 | Press "COFFEE" button to execute appropriate preparation sequence |
+| FA:0A | Press "MACCHIATO" button to execute appropriate preparation sequence |
+| FA:0B | Press "WATER" button to execute appropriate preparation sequence |
+| FA:0C | Press "MILK" button to execute appropriate preparation sequence |
+
+<hr/>
+
+# Interpretation "**TY:**"
+
+Returns version number. 
+
+<hr/>
+
+# Interpretation "**TL:**"
+
+Returns another version number. 
