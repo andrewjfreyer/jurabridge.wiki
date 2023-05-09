@@ -2,7 +2,9 @@
 
 Jura has implemented a transfer encoding that spreads data bytes through a number of other bytes. Explained [here](https://github.com/PromyLOPh/juramote) and [here](https://www.instructables.com/id/IoT-Enabled-Coffee-Machine/) and [here](https://github.com/oliverk71/Coffeemaker-Payment-System) and [here](http://protocol-jura.do.am).
 
-Unfortunately, each machine has a slighly different set of commands that it responds to and encodes its sensors differently. The following are inferred from testing, review of hydraulic system topology and review of schematics of other machines. I believe that these are correct, but it's likely there are some nuances I don't appreicate or haven't figured out yet. 
+Unfortunately, each machine has a slighly different set of commands that it responds to and encodes its sensors differently. The following are inferred from testing, review of hydraulic system topology and review of schematics of other machines. I believe that these are correct, but it's likely there are some nuances I don't appreciate or haven't figured out yet. 
+
+I note that everywhere that discusses Jura commands cautions against using **"AN:0A"** as it purportedly erases the EEPROM. I heeded this warning, and did not test. It's not clear if that's a command that resets counters to zero, or completely erases all firmware in the machine entirely. I offer no advice or input on that question. 
 
 # Useful Commands
 
@@ -21,6 +23,8 @@ Unfortunately, each machine has a slighly different set of commands that it resp
 | "MI:" | OK  | ?? | Drainage valve move to 1 position |
 | "MC:" | OK  | ?? | Drainage valve move to 2 position |
 | "MV:" | OK  | ?? | Drainage valve validate position; (e.g., cycle through throw of server to reposition) |
+| "TL:" | TL:XXXXX  | ?? | Software/firmware version number. |
+| "TL:" | TY:XXXXX  | ?? | Software/firmware version number.  |
 
 # Interpretation "**IC:**"
 
