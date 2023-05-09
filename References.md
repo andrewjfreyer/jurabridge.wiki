@@ -2,6 +2,8 @@
 
 Lots of folks have provided a great amount of information that allowed this project to be possible. Some links and general research notes follow: 
 
+https://github.com/ryanalden/esphome-jura-component
+
 https://www.youtube.com/watch?v=sNedGBSFs04 (disassembly)
 
 https://github.com/MayaPosch/BMaC/blob/master/esp8266/app/juraterm_module.cpp 
