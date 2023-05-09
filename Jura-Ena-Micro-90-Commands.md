@@ -4,7 +4,7 @@ Jura has implemented a transfer encoding that spreads data bytes through a numbe
 
 Unfortunately, each machine has a slighly different set of commands that it responds to and encodes its sensors differently. The following are inferred from testing, review of hydraulic system topology and review of schematics of other machines. I believe that these are correct, but it's likely there are some nuances I don't appreciate or haven't figured out yet. 
 
-I note that everywhere that discusses Jura commands cautions against using **"AN:0A"** as it purportedly erases the EEPROM. I heeded this warning, and did not test. It's not clear if that's a command that resets counters to zero, or completely erases all firmware in the machine entirely. I offer no advice or input on that question. 
+I note that everywhere/everyone that discuss Jura commands cautions against using **"AN:0A"** as it purportedly erases the EEPROM. It doesn't appear that anyone has actually executed this command to be sure, however. Like others I heeded this warning, and did not test. It's not clear if that's a command that resets counters to zero, or completely erases all firmware in the machine entirely. I offer no advice or input on that question. 
 
 # Useful Commands
 
