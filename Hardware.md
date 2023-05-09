@@ -18,7 +18,7 @@ Connect hardware UART pins to LV pins of the converter board. Corresponding HV p
   <img src="https://github.com/andrewjfreyer/jurabridge/raw/main/images/wiring.png" alt="Wiring Diagram"/>
 </p>
 
-@AussieMakerGeek has an annotated pinout [here](https://www.instructables.com/IoT-Enabled-Coffee-Machine/), reproduced (cropped & rotated) below:
+[@AussieMakerGeek](https://github.com/AussieMakerGeek) has an annotated pinout [here](https://www.instructables.com/IoT-Enabled-Coffee-Machine/), reproduced (cropped & rotated) below:
 <p align="center">
   <img src="https://github.com/andrewjfreyer/jurabridge/raw/main/images/debug_port.png" alt="Debug Port"/>
 </p>
