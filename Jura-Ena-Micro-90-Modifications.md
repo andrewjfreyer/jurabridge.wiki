@@ -8,6 +8,8 @@
 
 Orient the float so that it can rise at an angle. This will only allow the reservoir to fill about half-way, but of course this doesn't matter. The reservoir will fill immediately as the water level drops. Be sure to also install the valve at the top in case you need to move the tank or machine from time to time. 
 
+The filter can be easily replaced by removing the filter cover entirely, as it will no longer be able to pivot out of the way. 
+
 ![Float Valve](https://github.com/andrewjfreyer/jurabridge/raw/main/images/plumb-float.png)
 
 ## Create Cable Feed Aperture through Upper Housing Part
