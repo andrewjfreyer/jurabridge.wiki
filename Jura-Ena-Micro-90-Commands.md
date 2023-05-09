@@ -304,7 +304,7 @@ CS:hhhh hhhh hhhh hhhh hhhh hhhh hhhh hhhh hhhh hhhh hhhh hhhh hhhh hhhh hhhh hh
 
 # Interpretation "**AS:**"
 
-*THIS SECTION UNDER CONSTRUCTION - SEE CODE*
+These values appear to correspond to analog readings of the thermistors coupled to the ceramic valve. In other words, they're inversely correlated to the ceramic valve and thermoblock thermistor values, respectively. Still under investigation.  
 
 <hr/>
 
