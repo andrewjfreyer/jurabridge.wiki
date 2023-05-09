@@ -2,6 +2,22 @@
 
 Lots of folks have provided a great amount of information that allowed this project to be possible. Some links and general research notes follow: 
 
+https://github.com/BusinessCookies/CoffeeMachineProject
+
+https://github.com/AussieMakerGeek
+
+https://github.com/AussieMakerGeek/ESP8266_MQTT_Coffee_Machine
+
+https://github.com/Jutta-Proto/
+
+https://github.com/thomaswitt/CoffeeMaker/
+
+https://github.com/oliverk71/Coffeemaker-Payment-System
+
+https://github.com/COM8/esp32-jura
+
+https://github.com/hn/jura-coffee-machine
+
 https://protocol-jura.at.ua/index/commands_for_coffeemaker/0-5
 
 https://github.com/ryanalden/esphome-jura-component/issues/4
