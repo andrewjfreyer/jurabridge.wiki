@@ -4,8 +4,6 @@ Lots of folks have provided a great amount of information that allowed this proj
 
 https://github.com/BusinessCookies/CoffeeMachineProject
 
-https://github.com/AussieMakerGeek
-
 https://github.com/AussieMakerGeek/ESP8266_MQTT_Coffee_Machine
 
 https://github.com/Jutta-Proto/
