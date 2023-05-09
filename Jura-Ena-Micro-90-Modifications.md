@@ -18,7 +18,7 @@ The filter can be easily replaced by removing the filter cover entirely, as it w
 
 ## `jurabridge` Custom Housing 
 
-* 3d Printed Bridge housing for bridge
+* [3D Printed Bridge housing for bridge](https://github.com/andrewjfreyer/jurabridge/tree/main/models). I printed the body in black PLA and the diffuser in a glow in the dark PLA I had laying around. 
 
 ## Power Control Board 
 
