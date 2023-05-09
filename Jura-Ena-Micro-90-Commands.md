@@ -175,16 +175,17 @@ These values appear to relate to preparation of hot water and/or steam beverages
 ```
 RT:bbbbbbbbbbb, hhhh, hhhh, hhhh, hhhh, hhhh, d, bbbbb
    ^            ^     ^     ^     ^     ^     ^  ^
-   0            12    17    22    27    32    37 38   
+   0            12    17    22    27    32    37 38    <- string index
+   0            11    12    13    14    15    16 17    <- parse index (binary as individual numbers, hex as ints)
 ```
 
-| String Index | Type | Manipulation | Intepretation |
+| String Index Start | Type | Manipulation | Intepretation |
 | --- | --- | ---- | --- |
 | 0 | 11-bit binary | ??? |  Bitfield described below; not all bits discovered |
 | 11 | "," |   |    |
 | 12 | 4-byte hex | ??? |  Does not appear to change ?? |
 | 16 | "," |   |    |
-| 17 | 4-byte hex | ??? |  Linear actuator state position & output valve position |
+| 17 | 4-byte hex | ??? |  Linear actuator state position & output valve position, but not all bits are captured or understood at this time, specifically when converted to binary only 128, 256, and 512 appear to be related to output valve positions; remainder are unknown. May be related to stepper motor control, many seem to shift in pairs AA, BB, etc.  |
 | 21 | "," |   |    |
 | 22 | 4-byte hex | decimal |  Last dispense (resets to zero before new preparation) |
 | 26 | "," |   |    |
@@ -192,9 +193,9 @@ RT:bbbbbbbbbbb, hhhh, hhhh, hhhh, hhhh, hhhh, d, bbbbb
 | 31 | "," |   |    |
 | 32 | 4-byte hex | ??? |  ??? / seems to be equivalent to RT:0000 [9]?? |
 | 36 | "," |   |    |
-| 37 | 1 decimal | ??? |  Integer position state of the ceramic valve |
+| 37 | 1 decimal | ??? |  Integer position state of the ceramic valve; Know from part research (see [Schematics](https://github.com/andrewjfreyer/jurabridge/wiki/Schematic(s)) that the ceramic valve can take roughly six different positions, which are divided between steam modes and non-steam modes (defined by water temperature coming out of the thermoblock). Positions are hot water, brew, block, vent, venturi, or steam. |
 | 38 | "," |   |    |
-| 39 | 5-bit binary | ??? | Each bit corresponds to an error |
+| 39 | 5-bit binary | ??? | Each bit corresponds to an error, some error states not known here. |
 
 
 - **HZ [0] - [10]**
