@@ -2,7 +2,7 @@
 
 ## Automatically Refill Reservoir with Float Valve and Water Connection
 
-* Plumb reservoir. I [used this.](https://www.amazon.com/gp/product/B076HJZQMY/ref=ppx_yo_dt_b_search_asin_title?ie=UTF8&psc=1) Drill an appropriate sized hole through the reservoir lid (roughly 1cm), and secure the float valve and 90deg bend. 
+* **STRONGLY RECOMMENDED** This is the single best automation I have done with the machine. I tapped the water line for my fridge and connected a simple float valve. It's been running constantly without any leaking for years. It's truly great. I [used this.](https://www.amazon.com/gp/product/B076HJZQMY/ref=ppx_yo_dt_b_search_asin_title?ie=UTF8&psc=1) Drill an appropriate sized hole through the reservoir lid (roughly 1cm), and secure the float valve and 90deg bend. 
 
 ![drill through](https://github.com/andrewjfreyer/jurabridge/raw/main/images/plumb-connection.png)
 
