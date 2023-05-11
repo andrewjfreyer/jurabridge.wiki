@@ -1,4 +1,4 @@
-I wasn't able to find schematics for the Jura ENA Micro 90 specifically. However, the Ena Micro 9 schematics are available online, at [jura-parts.com](https://www.jura-parts.com/v/vspfiles/diagrams/Jura%20ENA%209%20Micro%20Diagram.pdf). These schematics are useful to understand the layout of the Ena Micro 90 and other devices that share a number of parts and overall design language with their predecesors:
+I wasn't able to find schematics for the Jura ENA Micro 90 specifically. However, the ENA Micro 9 schematics are available online, at [jura-parts.com](https://www.jura-parts.com/v/vspfiles/diagrams/Jura%20ENA%209%20Micro%20Diagram.pdf). These schematics are useful to understand the layout of the ENA Micro 90 and other devices that share a number of parts and overall design language with their predecesors:
 
 ## Simplified Schematic Showing Input Board + Power Board
 
