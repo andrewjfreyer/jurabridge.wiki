@@ -15,10 +15,10 @@ These commands are case sensitive:
 | "wait water" |["wait water", 60] | wait for N ml of water to be dispensed | Should *always* be followed by an **interrupt** |
 | "wait foam" | ["wait foam", 60, 0.23]| wait for N ml of foam to be dispensed | Needs to include a scaling factor in addition to the target foam volume because the machine reports water volume dispensed through the Venturi as steam; for milk this number is 0.23, but the scaling factor will vary from foam precursor to foam precursor depending upon the density of the product and the propensity to foam. Should *always* be followed by an **interrupt** |
 | "wait pump" |["wait pump"] | Wait for pumping to begin  | |
-| "press espresso" |["press espresso"] | Cause the bridge to press the appropriate button | |
-| "press cappuccino"  |["press cappuccino"] | Cause the bridge to press the appropriate button | |
-| "press macchiato"  |["press macchiato"] | Cause the bridge to press the appropriate button | |
-| "press water" |["press water"] | Cause the bridge to press the appropriate button | |
+| "press espresso" |["press espresso"] | Cause the bridge to press the appropriate button | Typically will be followed by a **foam** instruction |
+| "press cappuccino"  |["press cappuccino"] | Cause the bridge to press the appropriate button | Not as useful; Interrupt and dispense meters will not work as expected; recommend do not use. |
+| "press macchiato"  |["press macchiato"] | Cause the bridge to press the appropriate button | Not as useful; Interrupt and dispense meters will not work as expected; recommend do not use. |
+| "press water" |["press water"] | Cause the bridge to press the appropriate button | Typically will be followed by a **foam** instruction |
 | "press milk"  |["press milk"] | Cause the bridge to press the appropriate button | Typically will be followed by a **foam** instruction |
 | "interrupt" |["interrupt"]  | Interrupt whatever ongoing pumping process is happening | |
 
