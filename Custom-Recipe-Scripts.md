@@ -1,3 +1,29 @@
+## Recipe/Automation/Scripts
+
+Each of these are sequences of commands that track status of the machine while simulating button presses. In this way, no risk of accidentally damaging the machine is present (no greater risk than a user pressing buttons randomly at random times). 
+
+Consider these steps as "rising edge" automations - once an underlying condition is satisfied for a particular instruction, the next instruction is immediately started. So a "msg" command followed by another "msg" command will show the first command for only a fraction of a second. Similarly, "wait ready" will clear immediately once the bridge recognizes the machine is in a ready state. Pump state is for turn-on. 
+
+These commands are case sensitive:
+
+| Command | Format | Description | Notes |
+| --- | --- | --- | ---|
+| "msg" | ["msg", "MESSAGE"] | What to show on the display | Must be 10 characters or less (otherwise will be trimmed), recommend padding front with spaces to center on display. |
+| "delay" | ["delay", 1000] | Delay in milliseconds | |
+| "wait ready" |["wait ready"] | Advance to next step only when machine is ready | Recommend slight delay after this command |
+| "wait heat" |["wait heat"] | Wait for thermoblock to be at brew temp | Not necessary in almost all cases |
+| "wait water" |["wait water", 60] | wait for N ml of water to be dispensed | Should *always* be followed by an **interrupt** |
+| "wait foam" | ["wait foam", 60, 0.23]| wait for N ml of foam to be dispensed | Needs to include a scaling factor in addition to the target foam volume because the machine reports water volume dispensed through the Venturi as steam; for milk this number is 0.23, but the scaling factor will vary from foam precursor to foam precursor depending upon the density of the product and the propensity to foam. Should *always* be followed by an **interrupt** |
+| "wait pump" |["wait pump"] | Wait for pumping to begin  | |
+| "press espresso" |["press espresso"] | Cause the bridge to press the appropriate button | |
+| "press cappuccino"  |["press cappuccino"] | Cause the bridge to press the appropriate button | |
+| "press macchiato"  |["press macchiato"] | Cause the bridge to press the appropriate button | |
+| "press water" |["press water"] | Cause the bridge to press the appropriate button | |
+| "press milk"  |["press milk"] | Cause the bridge to press the appropriate button | Typically will be followed by a **foam** instruction |
+| "interrupt" |["interrupt"]  | Interrupt whatever ongoing pumping process is happening | |
+
+## Example Recipes
+
 ### Double Ristretto Custom Recipe
 
 ```
