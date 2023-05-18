@@ -4,6 +4,8 @@ Each of these are sequences of commands that track status of the machine while s
 
 Consider these steps as "rising edge" automations - once an underlying condition is satisfied for a particular instruction, the next instruction is immediately started. So a "msg" command followed by another "msg" command will show the first command for only a fraction of a second. Similarly, "wait ready" will clear immediately once the bridge recognizes the machine is in a ready state. Pump state is for turn-on. 
 
+*Reminder that we cannot change the display when the machine takes over the display (e.g., "READY / M-RINSE" or "READY / FILTER").*
+
 These commands are case sensitive:
 
 | Command | Format | Description | Notes |
