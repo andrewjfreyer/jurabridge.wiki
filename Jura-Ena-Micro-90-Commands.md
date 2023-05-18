@@ -77,12 +77,12 @@ RT:hhhh hhhh hhhh hhhh hhhh hhhh hhhh hhhh hhhh hhhh hhhh hhhh hhhh hhhh hhhh hh
 | String Index | Type | Manipulation | Intepretation |
 | --- | --- | ---- | --- |
 | 0 | 4-byte hex | Convert to decimal |  lifetime count of espresso |
-| 1 | 4-byte hex | Convert to decimal |  lifetime count of double espresso **[not an option; always zero]** |
+| 1 | 4-byte hex | Convert to decimal |  lifetime count of double espresso **[not an option for ENA Micro 90; always zero; safe writable location??]** |
 | 2 | 4-byte hex | Convert to decimal |  lifetime count of coffee |
-| 3 | 4-byte hex | Convert to decimal |  lifetime count of double coffee **[not an option; always zero]** |
+| 3 | 4-byte hex | Convert to decimal |  lifetime count of double coffee **[not an option for ENA Micro 90; always zero; safe writable location??]** |
 | 4 | 4-byte hex | Convert to decimal |  lifetime count of cappuccino |
 | 5 | 4-byte hex | Convert to decimal |  lifetime count of macchiato |
-| 6 | 4-byte hex | ???|  ??? |
+| 6 | 4-byte hex | Convert to decimal |  lifetime count of preground preparations |
 | 7 | 4-byte hex | Convert to decimal |  lifetime count of rinse cycles (also referred to as low pressure pump operations) |
 | 8 | 4-byte hex | Convert to decimal |  lifetime count of cleaning cycles |
 | 9 | 4-byte hex | Convert to decimal |  lifetime count of descaling cycles (???) |
