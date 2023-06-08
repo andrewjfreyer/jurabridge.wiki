@@ -1,6 +1,6 @@
 # References & Thanks
 
-Lots of folks have provided a great amount of information that allowed this project to be possible. Some links and general research notes follow: 
+Lots of folks have provided a great amount of information that allowed this project to be possible. Some links and general research notes follow (no particular order): 
 
 https://github.com/BusinessCookies/CoffeeMachineProject
 
