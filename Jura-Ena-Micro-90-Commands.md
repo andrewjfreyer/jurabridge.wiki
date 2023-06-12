@@ -53,15 +53,25 @@ Received via UART as a string, so references are from left to right as indexes o
 
 - **IC [1]**
 
-  - Apparently a flow meter. Value cycles through odd values when water is moving through the system. Hexidecimal 0xF appears to be the state that represents "confirmed, no flow." The value can stop changing on other values though, and does not appear to consistenty reset to 0xF after an operation has stopped. Sometimes, it will reset to 0xF immediately after flow stops, other times it will take 180 seconds to reset. This value is captured in the Arduino sketch and wrapped in a 5 second timeout. 
+  - Flow meter and output valve encoder/revolution counter. Both iterate too quickly for the UART port to report, so the best we can do it seems is to consider whether the value is changing, ignoring the absolute value from any specific ping of the machine. Specifically:
+ 
+     - [4]&[5] as decimal = revolution counter, changes between 0, 1, 2, 3 somewhat predictably, but not consistent enough for extracting absolute values. 
+
+     - [6] as binary switches between 1 and 0 when water is flowing through the system. Likely/possibly a raw output from a Hall Effect sensor within the flow meter (magnet vane proximate or not to sensor). Counting this value corresponds to volume through the machine, time  and volume corresponds generally to pressure within the hydraulic system (status: INVESTIGATION)
+
+     - [7] unknown; appears to always be 1. 
 
 - **IC [2]**
 
-  - Unknown, appears to be always zero. 
+  - [8][9][10][11]  Unknown, appears to be always zero. 
 
 - **IC [3]**
 
-  - Some input board status flag; still investigating. When value == 2, system is ready. 
+  - Brew group motor encoder/revolution counter. As with the servo, this appears to change very quickly, so the absolute value extracted from the machine is not a reliable indicator of position. 
+
+     - [12][13] Unknown, appears to be always zero.
+
+     - [14][15] as decimal = revolution counter, changes between 0, 1, 2, 3 somewhat predictably, but not consistent enough for extracting absolute values. bit 14 = 1 and bit 15 = 0 when brew group is in "ready" position. (status: INVESTIGATION)
 
 <hr/>
 
