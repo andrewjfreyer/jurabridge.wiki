@@ -69,3 +69,5 @@ https://github.com/Q42/coffeehack/blob/master/reverse-engineering/commands.txt
 https://tore.tuhh.de/bitstream/11420/11433/2/Antrittsvortrag.pdf
 
 https://protocol-jura.at.ua/index/commands_for_coffeemaker/0-5 
+
+https://www.sysko.ch/home/sk/files/dokumente/SPX.Y-High-Pressure-Oscillating-Piston-Pump.pdf
