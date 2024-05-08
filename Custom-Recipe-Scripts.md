@@ -1,3 +1,6 @@
+> ⚠️ **DEPRECATION WARNING:** This entry relates to v1 of this project and has been deprecated/updated as of [v2](https://github.com/andrewjfreyer/jurabridge/tree/main/v2). 
+
+
 ## Recipe/Automation/Scripts
 
 Each of these are sequences of commands that track status of the machine while simulating button presses. In this way, no risk of accidentally damaging the machine is present (no greater risk than a user pressing buttons randomly at random times). 
