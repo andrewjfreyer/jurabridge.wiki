@@ -20,7 +20,17 @@ Connect hardware UART pins to LV pins of the converter board. Corresponding HV p
   <img src="https://github.com/andrewjfreyer/jurabridge/raw/main/images/wiring.png" alt="Wiring Diagram"/>
 </p>
 
+# Jura Debug/Service Port
+
 [@AussieMakerGeek](https://github.com/AussieMakerGeek) has an annotated pinout [here](https://www.instructables.com/IoT-Enabled-Coffee-Machine/), reproduced (cropped & rotated) below:
 <p align="center">
   <img src="https://github.com/andrewjfreyer/jurabridge/raw/main/images/debug_port.png" alt="Debug Port"/>
+</p>
+
+# Pushbutton 
+
+Simple pushbutton for menu interface (not required, but neat). I also used a small cap for debounce, but do whatever you like: 
+
+<p align="center">
+  <img src="https://github.com/andrewjfreyer/jurabridge/raw/main/images/wiring_button.png" alt="Wiring Diagram"/>
 </p>
