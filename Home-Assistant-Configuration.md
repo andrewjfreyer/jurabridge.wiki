@@ -1,3 +1,4 @@
+> ⚠️ **DEPRECATION WARNING:** This entry relates to v1 of this project and has been deprecated/updated as of [v2](https://github.com/andrewjfreyer/jurabridge/tree/main/v2). 
 
 Here's a dump from a Home Assistant package yaml defining all sensors and an nubmer of buttons:
 
