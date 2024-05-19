@@ -14,7 +14,7 @@ I note that everywhere/everyone that discuss Jura commands cautions against usin
 | --- | - | - | --- |
 | "IC:" | IC:hhhh | Input Controller (??) | Four (evidently) hexadecimal valus returned, corresponding to status of the input board|
 | "RT:####" | RT:0xhhhh hhhh hhhh hhhh hhhh hhhh hhhh hhhh hhhh hhhh hhhh hhhh hhhh hhhh hhhh hhhh | Reihentest (??) | Sixteen (evidently) hexadecimal values from EEPROM address specified at input|
-| "RR:hh" | RR:hhhh | Read RAM (??) | Possible ram values? Only some values change over time. **[Investigating; not used]** |
+| "RM:hh" | RR:hhhh | Read RAM (??) | Possible ram values? Only some values change over time. **[Investigating; not used]** |
 | "HZ:" | HZ:bbbbbbbbbbb,hhhh,hhhh,hhhh,hhhh,hhhh,d,bbbbb | Heißwasser-Zubereitung (??) | Values related to hot water and steam preparation automations|
 | "CS:" | CS:hhhh hhhh hhhh hhhh hhhh hhhh hhhh hhhh hhhh hhhh hhhh hhhh hhhh hhhh hhhh hhhh  | Circuits und Systeme (??) | Sixteen (evidently) hexadecimal valus returned, corresponding digital system values and variables|
 | "FA:hh" | OK| Funktion auswählen (??) | Select a programmed operaiton of the machine to initiate (e.g., predetermined sequences of FN commands, like button presses or "brewgorup move to position") |
